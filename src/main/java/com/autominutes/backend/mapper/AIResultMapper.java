@@ -6,5 +6,5 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring", uses = ActionItemMapper.class)
 public interface AIResultMapper {
-    AIResultDTO toDto(AIResult aiResult);
+  AIResultDTO toDto(AIResult aiResult);
 }

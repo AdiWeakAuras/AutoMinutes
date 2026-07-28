@@ -2,9 +2,9 @@ package com.autominutes.backend.service.impl;
 
 import com.autominutes.backend.dto.AIResultDTO;
 import com.autominutes.backend.dto.ProcessMeetingRequestDTO;
+import com.autominutes.backend.entity.AIResult;
 import com.autominutes.backend.entity.ActionItem;
 import com.autominutes.backend.entity.ActionItemStatus;
-import com.autominutes.backend.entity.AIResult;
 import com.autominutes.backend.entity.Meeting;
 import com.autominutes.backend.entity.ProcessingStatus;
 import com.autominutes.backend.entity.PromptTemplate;
@@ -21,13 +21,12 @@ import com.autominutes.backend.repository.MeetingRepository;
 import com.autominutes.backend.repository.PromptTemplateRepository;
 import com.autominutes.backend.service.AiProcessingService;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional(readOnly = true)

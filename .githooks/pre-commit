@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#
+# Pre-commit hook: blocks commit if java code doesn't respect Google Java Format.
+# installed by gradle task automatically`.
+#
+set -e
+
+STAGED_JAVA_FILES=$(git diff --cached --name-only --diff-filter=ACM -- '*.java')
+
+if [ -z "$STAGED_JAVA_FILES" ]; then
+  exit 0
+fi
+
+echo "Runs Spotless (Google Java Format) on staged files..."
+
+./gradlew spotlessCheck -q
+STATUS=$?
+
+if [ $STATUS -ne 0 ]; then
+  echo ""
+  echo "Blocked Commit: some Java files are not following Google Java Style."
+  echo "Run './gradlew spotlessApply' to correct it, then git add + commit again."
+  exit 1
+fi
+
+echo "Format is good."
+exit 0

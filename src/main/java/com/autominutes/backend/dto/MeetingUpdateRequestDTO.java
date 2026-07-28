@@ -1,7 +1,6 @@
 package com.autominutes.backend.dto;
 
 import com.autominutes.backend.entity.ProcessingStatus;
-
 import java.time.LocalDateTime;
 
 public record MeetingUpdateRequestDTO(
