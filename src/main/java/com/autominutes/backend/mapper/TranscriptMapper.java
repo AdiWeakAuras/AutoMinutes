@@ -8,8 +8,9 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring", uses = AIResultMapper.class)
 public interface TranscriptMapper {
-    TranscriptDTO toDto(Transcript transcript);
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "meeting", ignore = true)
-    Transcript toEntity(TranscriptCreateRequestDTO request);
+  TranscriptDTO toDto(Transcript transcript);
+
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "meeting", ignore = true)
+  Transcript toEntity(TranscriptCreateRequestDTO request);
 }

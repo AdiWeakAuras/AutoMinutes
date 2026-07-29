@@ -4,7 +4,6 @@ import com.autominutes.backend.dto.MeetingCreateRequestDTO;
 import com.autominutes.backend.dto.MeetingDTO;
 import com.autominutes.backend.dto.MeetingSummaryDTO;
 import com.autominutes.backend.dto.MeetingUpdateRequestDTO;
-
 import java.util.List;
 import java.util.Optional;
 

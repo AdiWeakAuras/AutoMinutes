@@ -10,11 +10,10 @@ import com.autominutes.backend.mapper.MeetingMapper;
 import com.autominutes.backend.repository.MeetingRepository;
 import com.autominutes.backend.repository.MeetingSummaryProjection;
 import com.autominutes.backend.service.MeetingService;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional(readOnly = true)

@@ -12,27 +12,27 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/meetings/{id}/transcript")
 public class TranscriptController {
 
-    private final TranscriptService transcriptService;
+  private final TranscriptService transcriptService;
 
-    public TranscriptController(TranscriptService transcriptService) {
-        this.transcriptService = transcriptService;
-    }
+  public TranscriptController(TranscriptService transcriptService) {
+    this.transcriptService = transcriptService;
+  }
 
-    @GetMapping
-    public TranscriptDTO getTranscript(@PathVariable Long id) {
-        return transcriptService.getTranscriptForMeeting(id);
-    }
+  @GetMapping
+  public TranscriptDTO getTranscript(@PathVariable Long id) {
+    return transcriptService.getTranscriptForMeeting(id);
+  }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public TranscriptDTO submitTranscript(@PathVariable Long id,
-                                          @Valid @RequestBody TranscriptCreateRequestDTO request) {
-        return transcriptService.submitTranscript(id, request);
-    }
+  @PostMapping
+  @ResponseStatus(HttpStatus.CREATED)
+  public TranscriptDTO submitTranscript(
+      @PathVariable Long id, @Valid @RequestBody TranscriptCreateRequestDTO request) {
+    return transcriptService.submitTranscript(id, request);
+  }
 
-    @PutMapping
-    public TranscriptDTO updateTranscript(@PathVariable Long id,
-                                          @Valid @RequestBody TranscriptUpdateRequestDTO request) {
-        return transcriptService.updateTranscript(id, request);
-    }
+  @PutMapping
+  public TranscriptDTO updateTranscript(
+      @PathVariable Long id, @Valid @RequestBody TranscriptUpdateRequestDTO request) {
+    return transcriptService.updateTranscript(id, request);
+  }
 }

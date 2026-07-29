@@ -6,5 +6,5 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface ActionItemMapper {
-    ActionItemDTO toDto(ActionItem actionItem);
+  ActionItemDTO toDto(ActionItem actionItem);
 }

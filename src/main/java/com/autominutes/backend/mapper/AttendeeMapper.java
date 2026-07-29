@@ -13,12 +13,12 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 @Mapper(componentModel = "spring")
 public interface AttendeeMapper {
 
-    AttendeeDTO toDto(Attendee attendee);
+  AttendeeDTO toDto(Attendee attendee);
 
-    Attendee toEntity(AttendeeCreateRequestDTO request);
+  Attendee toEntity(AttendeeCreateRequestDTO request);
 
-    // la fel ca la Meeting: daca un camp e null in request, nu suprascrie valoarea existenta
-    @Mapping(target = "id", ignore = true)
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateEntityFromRequest(AttendeeUpdateRequestDTO request, @MappingTarget Attendee attendee);
+  // la fel ca la Meeting: daca un camp e null in request, nu suprascrie valoarea existenta
+  @Mapping(target = "id", ignore = true)
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  void updateEntityFromRequest(AttendeeUpdateRequestDTO request, @MappingTarget Attendee attendee);
 }

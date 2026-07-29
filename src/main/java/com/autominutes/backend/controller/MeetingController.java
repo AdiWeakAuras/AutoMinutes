@@ -7,10 +7,9 @@ import com.autominutes.backend.dto.MeetingUpdateRequestDTO;
 import com.autominutes.backend.exception.ResourceNotFoundException;
 import com.autominutes.backend.service.MeetingService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/meetings")

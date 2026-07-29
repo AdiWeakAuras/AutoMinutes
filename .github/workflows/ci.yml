@@ -24,6 +24,9 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      - name: Check Code Formatting (Google Java Format via Spotless)
+        run: ./gradlew spotlessCheck
+
       - name: Compile Application
         run: ./gradlew assemble
 

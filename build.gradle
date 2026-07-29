@@ -3,6 +3,7 @@ plugins {
 	id 'org.springframework.boot' version '4.0.7'
 	id 'io.spring.dependency-management' version '1.1.7'
 	id 'jacoco'
+    id 'com.diffplug.spotless' version '6.25.0'
 }
 
 group = 'com.autominutes'
@@ -64,4 +65,37 @@ tasks.named('jacocoTestReport') {
 		html.required = true
 		csv.required = false
 	}
+}
+
+spotless {
+    java {
+        target 'src/*/java/**/*.java'
+
+        // Google Java Format (standard google style, 2 spaces identation)
+        googleJavaFormat('1.28.0')
+
+        importOrder()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+// Blocks build (CI also) if format is bad
+tasks.named('check') {
+    dependsOn(tasks.named('spotlessCheck'))
+}
+
+
+tasks.register('installGitHooks', Copy) {
+    description = 'Installs Git hooks from .githooks in .git/hooks'
+    from file('.githooks')
+    into file('.git/hooks')
+    filePermissions {
+        unix('rwxr-xr-x')
+    }
+}
+
+tasks.named('build') {
+    dependsOn(tasks.named('installGitHooks'))
 }
