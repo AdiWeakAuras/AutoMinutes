@@ -38,6 +38,12 @@ jobs:
       - name: Generate Coverage Report (JaCoCo)
         run: ./gradlew jacocoTestReport
 
+      - name: SonarQube Cloud Analysis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew sonar
+
       - name: Upload Production JAR Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -62,6 +68,7 @@ jobs:
           path: build/reports/jacoco/test/html/
           if-no-files-found: ignore
 
+
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -71,6 +78,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

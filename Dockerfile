@@ -16,7 +16,7 @@ COPY src ./src
 RUN gradle bootJar -x test --no-daemon
 
 # STAGE 2: run
-# Imagine mult mai mică, doar cu JRE (nu tot JDK-ul), pentru rulare.
+# Imagine much smaller, only with JRE (not whole JDK), for running.
 FROM eclipse-temurin:17-jre-alpine
 
 WORKDIR /app

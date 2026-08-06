@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: autominutes
+data:
+  SPRING_PROFILES_ACTIVE: "postgres"
+  DB_URL: "jdbc:postgresql://postgres:5432/autominutes"
+  LLM_PROVIDER: "ollama"
+  LLM_BASE_URL: "http://host.minikube.internal:11434"
+  LLM_MODEL: "llama3.2"
+  LLM_TIMEOUT_SECONDS: "30"
