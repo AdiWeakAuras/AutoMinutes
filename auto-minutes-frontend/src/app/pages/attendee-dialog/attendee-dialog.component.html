@@ -30,14 +30,14 @@
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Name *</mat-label>
-      <mat-icon matPrefix>person_outline</mat-icon>
+      <mat-icon matIconPrefix>person_outline</mat-icon>
       <input matInput [(ngModel)]="name" [disabled]="saving"
              placeholder="Ex: Ion Popescu" autocomplete="off"/>
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Email *</mat-label>
-      <mat-icon matPrefix>mail_outline</mat-icon>
+      <mat-icon matIconPrefix>mail_outline</mat-icon>
       <input matInput [(ngModel)]="email" [disabled]="saving"
              placeholder="Ex: ion.popescu@company.com" autocomplete="off"/>
       @if (isDuplicate && email.trim()) {
@@ -49,7 +49,7 @@
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Role (optional)</mat-label>
-      <mat-icon matPrefix>work_outline</mat-icon>
+      <mat-icon matIconPrefix>work_outline</mat-icon>
       <input matInput [(ngModel)]="role" [disabled]="saving"
              placeholder="Ex: Developer, QA, Product Manager" autocomplete="off"/>
     </mat-form-field>
@@ -63,9 +63,9 @@
   </div>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()" [disabled]="saving">Anuleaza</button>
-  <button mat-raised-button color="primary" (click)="save()" [disabled]="saving || !isValid">
+<mat-dialog-actions align="end" class="dialog-actions-custom">
+  <button class="secondary-pill-btn" (click)="cancel()" [disabled]="saving">Anuleaza</button>
+  <button class="primary-pill-btn" (click)="save()" [disabled]="saving || !isValid">
     <mat-spinner diameter="16"
                  [style.display]="saving ? 'inline-block' : 'none'"
                  style="margin-right:6px; vertical-align:middle;">
