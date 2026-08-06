@@ -1,22 +1,47 @@
-// Stilurile globale (state-box, empty-state, avatar, name-cell, page,
-// page__header, page__subtitle, table-card, search-field)
-// sunt in src/styles.scss — nu se repeta aici.
-
 :host {
   display: block;
+  padding: 32px 40px; /* Aligns with the Action Items page layout */
 }
 
-// ─── Toolbar ─────────────────────────────────────────────────
+/* ─── Page Header ───────────────────────────────────────────── */
+.page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
 
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #111827;
+    margin: 0 0 4px 0;
+    letter-spacing: -1px;
+  }
+
+  .page__subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+/* ─── Toolbar ───────────────────────────────────────────────── */
 .attendees-toolbar {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
 }
 
+/* Stripping Material background for a cleaner search field */
 .search-field {
   width: 320px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    background-color: #ffffff !important;
+    border-radius: 8px !important;
+  }
 
   ::ng-deep .mat-mdc-form-field-subscript-wrapper {
     display: none;
@@ -25,61 +50,115 @@
 
 .results-count {
   font-size: 12.5px;
+  font-weight: 500;
   color: #9ca3af;
 }
 
-// ─── Table ───────────────────────────────────────────────────
+/* ─── Table ─────────────────────────────────────────────────── */
+.table-card {
+  padding: 0 !important;
+  border-radius: 8px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02) !important;
+  overflow: hidden;
+}
 
 .attendees-table {
   width: 100%;
+
+  /* Clean up table headers to match Action Items typography */
+  ::ng-deep .mat-mdc-header-cell {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 16px;
+  }
+
+  ::ng-deep .mat-mdc-cell {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f3f4f6;
+    color: #374151;
+  }
+
+  ::ng-deep .mat-mdc-row:last-child .mat-mdc-cell {
+    border-bottom: none;
+  }
+
+  ::ng-deep .mat-mdc-row:hover {
+    background: #f9fafb;
+  }
 }
 
-// Name cell — email afisat sub nume (email-ul nu mai apare ca coloana separata)
+/* ─── Name Cell & Avatars ───────────────────────────────────── */
 .name-cell {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .name-cell__primary {
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
   color: #111827;
 }
 
 .name-cell__secondary {
   font-size: 11.5px;
   color: #9ca3af;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
-// Role badge
+/* Replaced global avatar to enforce stark black/white */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ─── Badges ────────────────────────────────────────────────── */
 .role-badge {
   display: inline-flex;
   align-items: center;
-  font-size: 11.5px;
-  font-weight: 500;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   color: #374151;
   background: #f3f4f6;
-  border: 1px solid #e5e7eb;
   border-radius: 6px;
-  padding: 2px 8px;
+  padding: 4px 8px;
 }
 
-// Meetings count badge
 .meetings-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #374151;
+  color: #111827;
 
   mat-icon {
-    font-size: 15px;
-    width: 15px;
-    height: 15px;
-    color: #9ca3af;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    color: #6b7280;
+    /* Visual nudge to align the icon with text */
+    transform: translateY(1px);
   }
 }
 
@@ -93,7 +172,110 @@
   color: #6b7280;
 }
 
+/* Align edit actions cleanly to the right */
 .actions-cell {
   text-align: right;
   width: 48px;
+
+  button {
+    color: #9ca3af;
+    transition: color 150ms ease;
+
+    &:hover {
+      color: #111827;
+    }
+  }
+}
+
+/* ─── State Boxes ───────────────────────────────────────────── */
+.state-box, .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 16px;
+  color: #6b7280;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    color: #9ca3af;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13.5px;
+  }
+}
+
+/* ─── Custom Buttons ────────────────────────────────────────── */
+.primary-pill-btn {
+  background-color: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: #000000;
+    transform: scale(1.02);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.secondary-pill-btn {
+  background-color: transparent;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
