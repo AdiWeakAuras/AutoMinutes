@@ -1,55 +1,41 @@
-<mat-sidenav-container class="shell">
+<div class="shell">
 
-  <!-- Sidebar -->
-  <mat-sidenav mode="side" opened class="sidebar">
+  <!-- Floating Pill Header -->
+  <header class="floating-header">
 
+    <!-- Left: Brand -->
     <div class="brand">
-      <div class="brand__icon">
-        <mat-icon>auto_awesome</mat-icon>
-      </div>
-      <div>
-        <div class="brand__name">AutoMinutes</div>
-        <div class="brand__tag">AI Meeting Manager</div>
-      </div>
+      <div class="brand__name">AUTOMINUTES</div>
     </div>
 
-    <div class="sidebar-divider"></div>
+    <!-- Right: Navigation & User Menu Grouped Together -->
+    <div class="header-controls">
 
-    <nav class="nav">
-      @for (item of navItems; track item.path) {
-        <a
-          class="nav__item"
-          [routerLink]="item.path"
-          routerLinkActive="nav__item--active"
-        >
-          <mat-icon class="nav__icon">{{ item.icon }}</mat-icon>
-          <span class="nav__label">{{ item.label }}</span>
-        </a>
-      }
-    </nav>
+      <!-- Navigation -->
+      <nav class="nav">
+        @for (item of navItems; track item.path) {
+          <a
+            class="nav__item"
+            [routerLink]="item.path"
+            routerLinkActive="nav__item--active"
+          >
+            <span class="nav__label">{{ item.label }}</span>
+          </a>
+        }
+      </nav>
 
-  </mat-sidenav>
-
-  <!-- Main -->
-  <mat-sidenav-content class="main">
-
-    <header class="topbar">
-      <div class="topbar__left">
-        <span class="topbar__title">AutoMinutes</span>
-      </div>
-
-      <div class="topbar__right">
-
-        <button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+      <!-- User Menu -->
+      <div class="header-right">
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-btn">
           <div class="user-avatar">AP</div>
-          <div class="user-info">
-            <div class="user-info__name">Ana Popescu</div>
-            <div class="user-info__role">Project Manager</div>
-          </div>
-          <mat-icon class="user-chevron">expand_more</mat-icon>
         </button>
 
-        <mat-menu #userMenu="matMenu">
+        <mat-menu #userMenu="matMenu" class="custom-user-menu">
+          <div class="menu-header">
+            <div class="menu-header__name">Ana Popescu</div>
+            <div class="menu-header__role">Project Manager</div>
+          </div>
+          <mat-divider></mat-divider>
           <button mat-menu-item>
             <mat-icon>person_outline</mat-icon>
             Profile
@@ -65,11 +51,14 @@
           </button>
         </mat-menu>
       </div>
-    </header>
 
-    <div class="page-content">
-      <router-outlet></router-outlet>
     </div>
+  </header>
 
-  </mat-sidenav-content>
-</mat-sidenav-container>
+  <!-- Main Content -->
+  <main class="page-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+
