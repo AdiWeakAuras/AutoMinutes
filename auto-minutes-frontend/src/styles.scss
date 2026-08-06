@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
+
 // =============================================================
 // AutoMinutes — Global Styles
 // =============================================================
@@ -89,53 +91,73 @@ body {
 .status-chip {
   display: inline-flex;
   align-items: center;
-  font-size: var(--text-xs) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.3px;
-  min-height: 22px !important;
+  gap: 6px;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-height: 24px !important;
   padding: 0 10px !important;
-  border-radius: 20px !important;
-  border: none !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  border: 1px solid var(--border-color) !important;
 }
 
-.status-chip--completed {
-  background: var(--color-green-light) !important;
+/* Status Indicator Dots Base */
+.status-chip::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* ─── State Modifiers (Text & Dot Colors Only) ─── */
+
+/* Completed / Done */
+.status-chip--completed,
+.status-chip--done {
   color: var(--color-green) !important;
 }
+.status-chip--completed::before,
+.status-chip--done::before {
+  background-color: var(--color-green);
+}
 
-.status-chip--processing {
-  background: var(--color-blue-light) !important;
+/* Processing / Progress */
+.status-chip--processing,
+.status-chip--progress {
   color: var(--color-blue) !important;
 }
-
-.status-chip--pending {
-  background: var(--color-gray-100) !important;
-  color: var(--color-gray-500) !important;
+.status-chip--processing::before,
+.status-chip--progress::before {
+  background-color: var(--color-blue);
 }
 
+/* Pending / Open */
+.status-chip--pending,
+.status-chip--open {
+  color: var(--color-gray-500) !important;
+}
+.status-chip--pending::before,
+.status-chip--open::before {
+  background-color: var(--color-gray-400);
+}
+
+/* Failed */
 .status-chip--failed {
-  background: var(--color-red-light) !important;
   color: var(--color-red) !important;
 }
-
-.status-chip--open {
-  background: var(--color-gray-100) !important;
-  color: var(--color-gray-500) !important;
+.status-chip--failed::before {
+  background-color: var(--color-red);
 }
 
-.status-chip--progress {
-  background: var(--color-blue-light) !important;
-  color: var(--color-blue) !important;
-}
-
-.status-chip--done {
-  background: var(--color-green-light) !important;
-  color: var(--color-green) !important;
-}
-
+/* Unknown */
 .status-chip--unknown {
-  background: var(--color-amber-light) !important;
   color: var(--color-amber) !important;
+}
+.status-chip--unknown::before {
+  background-color: var(--color-amber);
 }
 
 // ─── State Boxes ─────────────────────────────────────────────
@@ -206,13 +228,14 @@ body {
 
 // ─── Cards ───────────────────────────────────────────────────
 mat-card.mat-mdc-card {
-  box-shadow: var(--shadow-sm) !important;
+  box-shadow: none !important;
   border: 1px solid var(--border-color) !important;
   border-radius: var(--border-radius-md) !important;
-  transition: box-shadow var(--transition-fast);
+  background-color: #ffffff !important;
+  transition: border-color var(--transition-fast);
 
   &:hover {
-    box-shadow: var(--shadow-md) !important;
+    border-color: var(--color-gray-300) !important;
   }
 }
 
@@ -289,7 +312,7 @@ mat-card.mat-mdc-card {
   .mat-mdc-form-field-infix {
     display: flex;
     align-items: center;
-    padding-top: 8px; 
+    padding-top: 8px;
     padding-bottom: 8px;
   }
 
@@ -331,15 +354,49 @@ mat-card.mat-mdc-card {
   margin-left: 4px;
 }
 
-// Fix for Dropdown Menus 
+// Fix for Dropdown Menus
 .mat-mdc-menu-panel {
-  background-color: var(--surface-card) !important; 
+  background-color: var(--surface-card) !important;
   z-index: 1050 !important;
-  box-shadow: var(--shadow-lg) !important; 
+  box-shadow: var(--shadow-lg) !important;
 }
 
 .mat-mdc-select-panel {
   background-color: var(--surface-card) !important;
   z-index: 1050 !important;
   box-shadow: var(--shadow-lg) !important;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-wrap {
+  animation: fadeSlideUp 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-wrap {
+    animation: none;
+  }
+}
+
+.hover-card-fx {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+  box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 2px 4px rgba(17, 24, 39, 0.06),
+      0 20px 36px -14px rgba(17, 24, 39, 0.16) !important;
+  }
 }
