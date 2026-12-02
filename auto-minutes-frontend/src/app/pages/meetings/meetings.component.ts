@@ -73,6 +73,8 @@ export class MeetingsPageComponent implements OnInit {
 
   reprocessing = false;
   reprocessError: string | null = null;
+  exportingPdf = false;
+  exportError: string | null = null;
   deleting = false;
   formError: string | null = null;
 
@@ -116,6 +118,7 @@ export class MeetingsPageComponent implements OnInit {
   selectMeeting(id: number): void {
     this.loadingDetail = true;
     this.detailError = null;
+    this.exportError = null;
     this.selectedMeeting = null;
     this.cdr.detectChanges();
 
@@ -359,6 +362,49 @@ export class MeetingsPageComponent implements OnInit {
         this.loadMeetings();
       },
     });
+  }
+
+  // ─── PDF Export ───────────────────────────────────────────────────────────────
+
+  downloadPdf(): void {
+    if (!this.selectedMeeting || this.exportingPdf) return;
+
+    const meeting = this.selectedMeeting;
+    this.exportingPdf = true;
+    this.exportError = null;
+    this.cdr.detectChanges();
+
+    this.meetingService.exportMeetingPdf(meeting.id).subscribe({
+      next: (response) => {
+        this.exportingPdf = false;
+        const blob = response.body;
+        if (blob) {
+          const filename =
+            this.extractFilename(response.headers.get('Content-Disposition')) ??
+            `meeting-${meeting.id}-minutes.pdf`;
+          const url = window.URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          window.URL.revokeObjectURL(url);
+        }
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.exportingPdf = false;
+        this.exportError = 'Exportul PDF a esuat. Verifica daca backend-ul ruleaza.';
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  private extractFilename(disposition: string | null): string | null {
+    if (!disposition) return null;
+    const match = /filename\*?=(?:UTF-8'')?["']?([^"';]+)["']?/i.exec(disposition);
+    return match?.[1] ? decodeURIComponent(match[1]) : null;
   }
 
   // ─── Helpers ──────────────────────────────────────────────────────────────────

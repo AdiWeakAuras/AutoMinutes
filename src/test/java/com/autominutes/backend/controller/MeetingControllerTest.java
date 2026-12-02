@@ -13,6 +13,7 @@ import com.autominutes.backend.dto.MeetingSummaryDTO;
 import com.autominutes.backend.dto.MeetingUpdateRequestDTO;
 import com.autominutes.backend.entity.ProcessingStatus;
 import com.autominutes.backend.exception.ResourceNotFoundException;
+import com.autominutes.backend.service.MeetingPdfExportService;
 import com.autominutes.backend.service.MeetingService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -22,6 +23,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -33,6 +35,7 @@ class MeetingControllerTest {
   private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
 
   @MockitoBean private MeetingService meetingService;
+  @MockitoBean private MeetingPdfExportService meetingPdfExportService;
 
   @Test
   void getAllMeetings_returnsList() throws Exception {
@@ -180,5 +183,32 @@ class MeetingControllerTest {
   @Test
   void getMeetingById_returns400OnNonNumericId() throws Exception {
     mockMvc.perform(get("/api/meetings/not-a-number")).andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void exportMeetingPdf_returnsPdfBytesAndHeaders() throws Exception {
+    byte[] pdfBytes = "%PDF-1.4 mock".getBytes();
+    when(meetingPdfExportService.exportMeetingToPdf(1L))
+        .thenReturn(
+            new MeetingPdfExportService.ExportedPdf(pdfBytes, "sprint-planning-minutes.pdf"));
+
+    mockMvc
+        .perform(get("/api/meetings/1/export/pdf"))
+        .andExpect(status().isOk())
+        .andExpect(content().contentType(MediaType.APPLICATION_PDF))
+        .andExpect(
+            header()
+                .string(
+                    HttpHeaders.CONTENT_DISPOSITION,
+                    "attachment; filename=\"sprint-planning-minutes.pdf\""))
+        .andExpect(content().bytes(pdfBytes));
+  }
+
+  @Test
+  void exportMeetingPdf_returns404WhenMissing() throws Exception {
+    when(meetingPdfExportService.exportMeetingToPdf(99L))
+        .thenThrow(ResourceNotFoundException.forMeeting(99L));
+
+    mockMvc.perform(get("/api/meetings/99/export/pdf")).andExpect(status().isNotFound());
   }
 }

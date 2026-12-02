@@ -126,6 +126,19 @@
         </div>
 
         <div class="detail-actions">
+          <!-- Buton secundar: Export PDF -->
+          <button mat-stroked-button
+                  (click)="downloadPdf()"
+                  [disabled]="exportingPdf"
+                  matTooltip="Export meeting minutes as PDF">
+            <mat-spinner diameter="16"
+                         [style.display]="exportingPdf ? 'inline-block' : 'none'"
+                         style="margin-right:6px; vertical-align:middle;">
+            </mat-spinner>
+            <mat-icon [style.display]="exportingPdf ? 'none' : 'inline'">picture_as_pdf</mat-icon>
+            {{ exportingPdf ? 'Exporting...' : 'Export PDF' }}
+          </button>
+
           <!-- Buton secundar: Edit -->
           <button mat-stroked-button (click)="openEditDialog()">
             <mat-icon>edit</mat-icon>
@@ -180,6 +193,12 @@
       </div>
 
       <!-- Erori inline -->
+      @if (exportError) {
+        <div class="inline-error">
+          <mat-icon>error_outline</mat-icon>
+          {{ exportError }}
+        </div>
+      }
       @if (reprocessError) {
         <div class="inline-error">
           <mat-icon>error_outline</mat-icon>

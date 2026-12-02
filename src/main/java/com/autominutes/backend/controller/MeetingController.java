@@ -5,10 +5,15 @@ import com.autominutes.backend.dto.MeetingDTO;
 import com.autominutes.backend.dto.MeetingSummaryDTO;
 import com.autominutes.backend.dto.MeetingUpdateRequestDTO;
 import com.autominutes.backend.exception.ResourceNotFoundException;
+import com.autominutes.backend.service.MeetingPdfExportService;
 import com.autominutes.backend.service.MeetingService;
 import jakarta.validation.Valid;
 import java.util.List;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,9 +21,12 @@ import org.springframework.web.bind.annotation.*;
 public class MeetingController {
 
   private final MeetingService meetingService;
+  private final MeetingPdfExportService meetingPdfExportService;
 
-  public MeetingController(MeetingService meetingService) {
+  public MeetingController(
+      MeetingService meetingService, MeetingPdfExportService meetingPdfExportService) {
     this.meetingService = meetingService;
+    this.meetingPdfExportService = meetingPdfExportService;
   }
 
   @GetMapping
@@ -31,6 +39,16 @@ public class MeetingController {
     return meetingService
         .getMeetingById(id)
         .orElseThrow(() -> ResourceNotFoundException.forMeeting(id));
+  }
+
+  @GetMapping(value = "/{id}/export/pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+  public ResponseEntity<byte[]> exportMeetingPdf(@PathVariable Long id) {
+    MeetingPdfExportService.ExportedPdf exported = meetingPdfExportService.exportMeetingToPdf(id);
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.APPLICATION_PDF);
+    headers.setContentDisposition(
+        ContentDisposition.attachment().filename(exported.filename()).build());
+    return new ResponseEntity<>(exported.content(), headers, HttpStatus.OK);
   }
 
   @PostMapping
